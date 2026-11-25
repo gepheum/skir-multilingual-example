@@ -2,10 +2,22 @@ import urllib.parse
 
 from flask import Flask, Response, request
 from flask_cors import CORS
-from skirout.api_skir import Greet, HelloRequest, HelloResponse
+from skirout.api_skir import Greet, GreetRequest, GreetResponse
 from werkzeug.datastructures import Headers
 
 from skir import Service
+
+
+def greet_impl(req: GreetRequest) -> GreetResponse:
+    message = f"Hello {req.name}!"
+    if req.temperature_c in range(20, 25) and req.sunny:
+        message += " What a lovely day, isn't it?"
+    return GreetResponse(
+        actions=[
+            GreetResponse.Action.WAVE,
+            GreetResponse.Action.wrap_say(message),
+        ],
+    )
 
 app = Flask(__name__)
 CORS(app)
@@ -14,12 +26,9 @@ CORS(app)
 service = Service[Headers]()
 
 
-# Implement the Greet method
-def greet_impl(request: HelloRequest) -> HelloResponse:
-    print(f"Received greeting from: {request.name}")
-    return HelloResponse(
-        message=f"Hello, {request.name}! Greetings from Python (Flask).",
-    )
+
+
+
 
 
 # Register metadata and implementation

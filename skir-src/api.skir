@@ -1,11 +1,17 @@
-struct HelloRequest {
-  name: string = 0;
+struct GreetRequest {
+  name: string;
+  temperature_c: float32;
+  sunny: bool;
 }
 
-struct HelloResponse {
-  message: string = 0;
+struct GreetResponse {
+  enum Action {
+    wave;
+    say: string;
+  }
+  actions: [Action];
 }
 
 method Greet(
-  HelloRequest
-): HelloResponse = 1;
+  GreetRequest
+): GreetResponse = 102788;
